@@ -1,14 +1,17 @@
 "use strict";
 
 /* ==========================================================================
-   1. PRODUCT DATA ARRAY (Prices stored strictly as numbers)
+   1. PRODUCT DATA ARRAY (16 Products across 4 Sectors — Numeric Prices)
    ========================================================================== */
 const products = [
+  // --- Sector 1: Stationery (4 items) ---
   {
     id: 101,
     name: "Dotted Hardcover Notebook",
     price: 149,
     category: "Stationery",
+    rating: 4.8,
+    badge: "Best Seller",
     image: "images/notebook.svg",
     imageText: "Illustration of a navy blue dotted hardcover notebook with bookmark ribbon",
     description: "160-page 100gsm dotted grid notebook with lay-flat binding."
@@ -18,15 +21,43 @@ const products = [
     name: "Precision Gel Pen Set (5 Pack)",
     price: 120,
     category: "Stationery",
+    rating: 4.7,
+    badge: "Value Pick",
     image: "images/pens.svg",
     imageText: "Illustration of five colorful 0.5mm precision gel pens",
     description: "Quick-dry 0.5mm fine-tip gel pens in 5 vibrant ink colors."
   },
   {
+    id: 110,
+    name: "Sticky Note & Tab Organizer Kit",
+    price: 95,
+    category: "Stationery",
+    rating: 4.6,
+    badge: "",
+    image: "images/stickynotes.svg",
+    imageText: "Illustration of pastel sticky notes and color-coded page tabs",
+    description: "300-sheet color-coded sticky pads and index flags for study & sprints."
+  },
+  {
+    id: 111,
+    name: "Weekly Desk Planner Pad",
+    price: 199,
+    category: "Stationery",
+    rating: 4.9,
+    badge: "New Arrival",
+    image: "images/planner.svg",
+    imageText: "Illustration of a landscape weekly desk planner pad with color task blocks",
+    description: "52 tear-off weekly planning sheets with priority boxes and habit tracker."
+  },
+
+  // --- Sector 2: Desk Setup (4 items) ---
+  {
     id: 103,
     name: "Minimalist LED Desk Lamp",
     price: 699,
     category: "Desk Setup",
+    rating: 4.8,
+    badge: "Top Rated",
     image: "images/lamp.svg",
     imageText: "Illustration of an articulated matte desk lamp casting warm light",
     description: "Eye-care dimmable LED lamp with 3 color temperature modes."
@@ -36,15 +67,43 @@ const products = [
     name: "Aluminum Ergonomic Laptop Stand",
     price: 849,
     category: "Desk Setup",
+    rating: 4.9,
+    badge: "Best Seller",
     image: "images/stand.svg",
     imageText: "Illustration of a silver aluminum laptop riser stand holding a laptop",
-    description: "Foldable ventilated aluminum stand for improved posture."
+    description: "Foldable ventilated aluminum stand for improved neck posture."
   },
+  {
+    id: 107,
+    name: "Wool Felt Desk Mat",
+    price: 450,
+    category: "Desk Setup",
+    rating: 4.7,
+    badge: "",
+    image: "images/deskmat.svg",
+    imageText: "Illustration of a wide charcoal wool felt desk pad with keyboard outline",
+    description: "Large 80x40cm anti-slip felt mat to anchor your keyboard and mouse."
+  },
+  {
+    id: 112,
+    name: "Walnut Monitor Riser Shelf",
+    price: 1299,
+    category: "Desk Setup",
+    rating: 4.9,
+    badge: "Buyer's Choice",
+    image: "images/riser.svg",
+    imageText: "Illustration of a walnut wood monitor riser shelf with a display on top",
+    description: "Solid walnut desktop shelf elevating displays for clean under-desk storage."
+  },
+
+  // --- Sector 3: Tech Gear (4 items) ---
   {
     id: 105,
     name: "Wireless Silent Mouse",
     price: 599,
     category: "Tech Gear",
+    rating: 4.7,
+    badge: "Best Seller",
     image: "images/mouse.svg",
     imageText: "Illustration of a sleek matte dark wireless optical mouse",
     description: "Dual-mode silent click mouse with 1600 DPI optical tracking."
@@ -54,47 +113,100 @@ const products = [
     name: "Braided USB-C Fast Cable (1.5m)",
     price: 249,
     category: "Tech Gear",
+    rating: 4.6,
+    badge: "Value Pick",
     image: "images/cable.svg",
     imageText: "Illustration of a coiled braided nylon USB-C charging cable",
     description: "60W Power Delivery durable nylon-braided data & charge cable."
-  },
-  {
-    id: 107,
-    name: "Wool Felt Desk Mat",
-    price: 450,
-    category: "Desk Setup",
-    image: "images/deskmat.svg",
-    imageText: "Illustration of a wide charcoal wool felt desk pad with keyboard outline",
-    description: "Large 80x40cm anti-slip felt mat to anchor your keyboard and mouse."
-  },
-  {
-    id: 108,
-    name: "Insulated Matte Coffee Tumbler",
-    price: 399,
-    category: "Lifestyle",
-    image: "images/tumbler.svg",
-    imageText: "Illustration of a matte charcoal stainless steel insulated coffee tumbler",
-    description: "Double-wall vacuum stainless tumbler keeping drinks hot for 6 hours."
   },
   {
     id: 109,
     name: "6-Port USB-C Hub Adapter",
     price: 1199,
     category: "Tech Gear",
+    rating: 4.9,
+    badge: "Top Rated",
     image: "images/usbhub.svg",
     imageText: "Illustration of a compact 6-port USB-C multi-adapter hub",
     description: "4K HDMI, 3x USB 3.0, SD card reader, and 100W PD pass-through."
   },
   {
-    id: 110,
-    name: "Sticky Note & Tab Organizer Kit",
-    price: 95,
-    category: "Stationery",
-    image: "images/stickynotes.svg",
-    imageText: "Illustration of pastel sticky notes and color-coded page tabs",
-    description: "300-sheet color-coded sticky pads and index flags for study & sprints."
+    id: 113,
+    name: "Compact Mechanical Keypad",
+    price: 1499,
+    category: "Tech Gear",
+    rating: 4.8,
+    badge: "New Arrival",
+    image: "images/keypad.svg",
+    imageText: "Illustration of a wireless compact mechanical macro keypad with keycaps",
+    description: "Tactile hot-swappable keypad ideal for coding shortcuts and spreadsheets."
+  },
+
+  // --- Sector 4: Lifestyle (4 items) ---
+  {
+    id: 108,
+    name: "Insulated Matte Coffee Tumbler",
+    price: 399,
+    category: "Lifestyle",
+    rating: 4.8,
+    badge: "Best Seller",
+    image: "images/tumbler.svg",
+    imageText: "Illustration of a matte charcoal stainless steel insulated coffee tumbler",
+    description: "Double-wall vacuum stainless tumbler keeping drinks hot for 6 hours."
+  },
+  {
+    id: 114,
+    name: "Minimalist Ceramic Desk Mug",
+    price: 299,
+    category: "Lifestyle",
+    rating: 4.7,
+    badge: "",
+    image: "images/mug.svg",
+    imageText: "Illustration of a teal minimalist ceramic coffee mug with warm steam",
+    description: "350ml matte-glazed stoneware mug with comfortable ergonomic handle."
+  },
+  {
+    id: 115,
+    name: "Blue-Light Blocking Glasses",
+    price: 649,
+    category: "Lifestyle",
+    rating: 4.8,
+    badge: "Top Rated",
+    image: "images/glasses.svg",
+    imageText: "Illustration of lightweight matte frame blue-light filtering glasses",
+    description: "Anti-glare lenses designed to reduce eye strain during long coding sessions."
+  },
+  {
+    id: 116,
+    name: "Canvas Tech Organizer Pouch",
+    price: 499,
+    category: "Lifestyle",
+    rating: 4.9,
+    badge: "New Arrival",
+    image: "images/pouch.svg",
+    imageText: "Illustration of a slate canvas zippered tech accessories organizer pouch",
+    description: "Water-resistant travel pouch with elastic loops for chargers, drives & pens."
   }
 ];
+
+const sectorDetails = {
+  "Stationery": {
+    tagline: "Notebooks, gel pens, sticky tabs & weekly planners for structured thinking.",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg>`
+  },
+  "Desk Setup": {
+    tagline: "LED lamps, ergonomic stands, felt mats & risers for clean posture.",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`
+  },
+  "Tech Gear": {
+    tagline: "Silent mice, braided USB-C cables, hubs & mechanical keypads.",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`
+  },
+  "Lifestyle": {
+    tagline: "Insulated tumblers, ceramic mugs, eye-care glasses & carry pouches.",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>`
+  }
+};
 
 /* ==========================================================================
    2. STATE & LOCALSTORAGE PERSISTENCE
@@ -233,6 +345,9 @@ function totals() {
 /* ==========================================================================
    4. DOM REFERENCES
    ========================================================================== */
+const sectorGridEl = document.getElementById("sector-grid");
+const spotlightAddBtn = document.getElementById("spotlight-add-btn");
+
 const categoryFiltersEl = document.getElementById("category-filters");
 const searchInputEl = document.getElementById("search-input");
 const sortSelectEl = document.getElementById("sort-select");
@@ -279,11 +394,45 @@ const toastEl = document.getElementById("toast");
 /* ==========================================================================
    5. RENDERING FUNCTIONS
    ========================================================================== */
+function renderSectors() {
+  if (!sectorGridEl) return;
+
+  const categories = [...new Set(products.map((p) => p.category))];
+
+  sectorGridEl.innerHTML = categories
+    .map((category) => {
+      const count = products.filter((p) => p.category === category).length;
+      const details = sectorDetails[category] || { tagline: "Curated workspace picks.", icon: "" };
+      const isActive = activeCategory === category ? "active" : "";
+
+      return `
+        <button
+          type="button"
+          class="sector-card ${isActive}"
+          data-sector="${escapeHtml(category)}"
+        >
+          <div class="sector-top">
+            <span class="sector-icon" aria-hidden="true">${details.icon}</span>
+            <span class="sector-count">${count} Products</span>
+          </div>
+          <span class="sector-title">${escapeHtml(category)}</span>
+          <span class="sector-desc">${escapeHtml(details.tagline)}</span>
+          <span class="sector-cta">Shop ${escapeHtml(category)} &rarr;</span>
+        </button>
+      `;
+    })
+    .join("");
+}
+
 function renderCategoryFilters() {
   const categories = ["All", ...new Set(products.map((p) => p.category))];
   categoryFiltersEl.innerHTML = categories
     .map((category) => {
       const isActive = category === activeCategory ? "active" : "";
+      const count = category === "All"
+        ? products.length
+        : products.filter((p) => p.category === category).length;
+
       return `
         <button
           type="button"
@@ -291,7 +440,7 @@ function renderCategoryFilters() {
           data-category="${escapeHtml(category)}"
           aria-pressed="${category === activeCategory}"
         >
-          ${escapeHtml(category)}
+          ${escapeHtml(category)} (${count})
         </button>
       `;
     })
@@ -311,6 +460,9 @@ function getFilteredProducts() {
     return matchesCategory && matchesSearch;
   });
 
+  if (sortBy === "rating-desc") {
+    return [...filtered].sort((a, b) => b.rating - a.rating);
+  }
   if (sortBy === "price-asc") {
     return [...filtered].sort((a, b) => a.price - b.price);
   }
@@ -341,6 +493,9 @@ function renderCatalog() {
       const inCartBadge = qtyInCart > 0
         ? `<span class="in-cart-tag">In Cart: ${qtyInCart}</span>`
         : "";
+      const promoBadge = product.badge
+        ? `<span class="product-badge">${escapeHtml(product.badge)}</span>`
+        : "";
 
       return `
         <article class="product-card">
@@ -351,9 +506,13 @@ function renderCatalog() {
               loading="lazy"
             >
             <span class="category-chip">${escapeHtml(product.category)}</span>
+            ${promoBadge}
           </div>
           <div class="product-body">
-            ${inCartBadge}
+            <div class="product-meta-top">
+              <span class="product-rating" aria-label="Rated ${product.rating} out of 5">${product.rating.toFixed(1)} &#9733;</span>
+              ${inCartBadge}
+            </div>
             <h3 class="product-title">${escapeHtml(product.name)}</h3>
             <p class="product-desc">${escapeHtml(product.description)}</p>
             <div class="product-footer">
@@ -475,6 +634,7 @@ function renderCart() {
 }
 
 function render() {
+  renderSectors();
   renderCategoryFilters();
   renderCatalog();
   renderCart();
@@ -563,6 +723,27 @@ function escapeHtml(text) {
     "'": "&#039;"
   };
   return String(text).replace(/[&<>"']/g, (m) => map[m]);
+}
+
+// Spotlight Quick Add click
+if (spotlightAddBtn) {
+  spotlightAddBtn.addEventListener("click", () => {
+    addToCart(Number(spotlightAddBtn.dataset.id));
+  });
+}
+
+// Shop by Sector card clicks -> filter + smooth scroll to catalog
+if (sectorGridEl) {
+  sectorGridEl.addEventListener("click", (event) => {
+    const card = event.target.closest(".sector-card");
+    if (!card) return;
+    activeCategory = card.dataset.sector;
+    render();
+    const catalogSection = document.getElementById("catalog");
+    if (catalogSection && typeof catalogSection.scrollIntoView === "function") {
+      catalogSection.scrollIntoView({ behavior: "smooth" });
+    }
+  });
 }
 
 // Category filter clicks

@@ -20,7 +20,7 @@ mini-ecommerce-app/
 
 ## ✅ InternCircle Project 05 Checklist
 
-- **Dynamic Item Rendering**: All 10 products are rendered dynamically from `const products = [...]` with `id`, `name`, `price` (numeric), `category`, `image`, and `imageText` (no hand-written product HTML).
+- **Dynamic Item Rendering**: All 16 products across 4 sectors (4 each in Stationery, Desk Setup, Tech Gear, and Lifestyle) are rendered dynamically from `const products = [...]` with `id`, `name`, `price` (numeric), `category`, `rating`, `image`, and `imageText` (no hand-written product HTML).
 - **Cart State by Product ID**: Managed via `addToCart(id)`, `changeQuantity(id, delta)`, and `removeItem(id)` using product ID lookups (`findProductById`) rather than array positions.
 - **Totals & Rules via `Array.reduce`**: Computes `itemCount`, `subtotal`, automatic 10% bundle discount (`subtotal >= 1500`), delivery fee (`₹40` below `₹500`, `FREE` at `₹500+`), and formats amounts with `toLocaleString("en-IN", { style: "currency", currency: "INR" })`.
 - **Cart Table & Empty State**: Semantic `<table>` with `-`/`+` quantity controls, line totals, remove buttons, and a friendly empty-cart view.
@@ -32,6 +32,6 @@ mini-ecommerce-app/
 ## 📝 Submission Note (Ready for InternCircle Dashboard)
 
 > **Option Chosen & How Totals Are Calculated:**  
-> *"I chose the **Mini E-Commerce App** option ('DeskCraft Studio'). All 10 catalog items are stored as JavaScript objects with numeric prices and rendered dynamically into the DOM. The shopping cart is stored as a dictionary keyed by product `id` and persisted in `localStorage`.*
+> *"I chose the **Mini E-Commerce App** option ('DeskCraft Studio'). All 16 catalog items across 4 sectors are stored as JavaScript objects with numeric prices and rendered dynamically into the DOM. The shopping cart is stored as a dictionary keyed by product `id` and persisted in `localStorage`.*
 >
 > *Totals are calculated using `Object.keys(cart).reduce(...)` by looking up each item by its product `id` (`products.find(x => x.id === Number(id))`) and summing `price * quantity` for the subtotal. Two business rules are then applied: a **₹40 delivery fee** is added if `subtotal > 0 && subtotal < 500` (free delivery at ₹500+), and an automatic **10% bundle discount** (`Math.round(subtotal * 0.10)`) is subtracted for subtotals of ₹1,500 or more. Finally, `grandTotal = subtotal - discount + delivery` is formatted only on display using `toLocaleString('en-IN', { style: 'currency', currency: 'INR' })`, and the `<dialog>` checkout preview clearly states it is a non-payment demonstration."*
